@@ -1,10 +1,34 @@
 import axios from "axios";
-import { AiTwotoneUnlock } from "react-icons/ai";
 
 const api = axios.create({
-  baseURL: "http://localhost:8c080/api", // Kong Gateway route
+  baseURL: import.meta.env.VITE_API_BASE_URL,
   headers: {
     "Content-Type": "application/json",
   },
 });
+
+// 🧩 Thêm token Keycloak nếu có
+api.interceptors.request.use(
+  (config) => {
+    const token = localStorage.getItem("access_token");
+    if (token) {
+      config.headers.Authorization = `Bearer ${token}`;
+    }
+    return config;
+  },
+  (error) => Promise.reject(error)
+);
+
+// 🚨 Xử lý lỗi chung (401, 500, ...)
+api.interceptors.response.use(
+  (response) => response,
+  (error) => {
+    if (error.response?.status === 401) {
+      console.warn("Unauthorized! Redirect to login...");
+      // window.location.href = "/login";
+    }
+    return Promise.reject(error);
+  }
+);
+
 export default api;

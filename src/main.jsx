@@ -1,7 +1,16 @@
-import 'bootstrap/dist/css/bootstrap.min.css';
-import './index.css';
 import React from 'react';
 import ReactDOM from 'react-dom/client';
-import App from './App.jsx';
+import AppRouter from '@/routes/AppRouter'; // Component Router chính
 
-ReactDOM.createRoot(document.getElementById('root')).render(<App />);
+
+// Import Bootstrap CSS (giả sử bạn đã cài đặt)
+import 'bootstrap/dist/css/bootstrap.min.css';
+
+
+ReactDOM.createRoot(document.getElementById('root')).render(
+  <React.StrictMode>
+   
+        <AppRouter />
+     
+  </React.StrictMode>,
+);
