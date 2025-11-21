@@ -7,7 +7,7 @@ import Booking from "@/pages/Bookings/Booking.jsx";
 import Profile from "@/pages/Profile.jsx";
 import Login from "@/pages/Login.jsx";
 import NotFound from "@/pages/NotFound.jsx";
-
+import AdminUserList from "@/pages/admin/AdminUserList.jsx";
 export default function AppRouter() {
   return (
     <BrowserRouter>
@@ -18,6 +18,7 @@ export default function AppRouter() {
         <Route path="/profile" element={<Profile />} />
         <Route path="/login" element={<Login />} />
         <Route path="*" element={<NotFound />} />
+        <Route path="/admin/users" element={<AdminUserList />} />
       </Routes>
     </BrowserRouter>
   );

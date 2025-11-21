@@ -1,31 +1,32 @@
-// src/components/home/TopDestinations.jsx
-
-import React from 'react';
-import { Card, Col, Row } from 'react-bootstrap';
+import React from "react";
 
 const destinations = [
-    { name: "TP. Hồ Chí Minh", img: "hcm.jpg", count: 1200 },
-    { name: "Đà Lạt", img: "dalat.jpg", count: 850 },
-    { name: "Hà Nội", img: "hanoi.jpg", count: 980 },
-    { name: "Đà Nẵng", img: "danang.jpg", count: 640 },
+  { name: "Đà Nẵng", image: "/images/danang.jpg" },
+  { name: "Hà Nội", image: "/images/hanoi.jpg" },
+  { name: "TP. Hồ Chí Minh", image: "/images/hcm.jpg" },
+  { name: "Nha Trang", image: "/images/nhatrang.jpg" },
 ];
 
 const TopDestinations = () => {
-    return (
-        <Row>
-            {destinations.map((dest, index) => (
-                <Col md={3} key={index} className="mb-4">
-                    <Card className="text-white shadow-sm">
-                        <Card.Img src={`/images/${dest.img}`} alt={dest.name} style={{ height: '200px', objectFit: 'cover' }} />
-                        <Card.ImgOverlay className="d-flex flex-column justify-content-end" style={{ background: 'linear-gradient(to top, rgba(0,0,0,0.7) 0%, rgba(0,0,0,0) 100%)' }}>
-                            <Card.Title className="mb-0">{dest.name}</Card.Title>
-                            <Card.Text>{dest.count}+ chỗ ở</Card.Text>
-                        </Card.ImgOverlay>
-                    </Card>
-                </Col>
-            ))}
-        </Row>
-    );
+  return (
+    <div className="flex gap-4 overflow-x-auto pb-2">
+      {destinations.map((dest, idx) => (
+        <div
+          key={idx}
+          className="min-w-[200px] bg-white rounded-xl shadow-lg hover:shadow-2xl transition-transform transform hover:-translate-y-1 overflow-hidden border border-blue-200"
+        >
+          <img
+            src={dest.image}
+            alt={dest.name}
+            className="h-32 w-full object-cover"
+          />
+          <div className="p-2 bg-blue-100 text-blue-800 font-semibold text-center text-sm md:text-base">
+            {dest.name}
+          </div>
+        </div>
+      ))}
+    </div>
+  );
 };
 
 export default TopDestinations;

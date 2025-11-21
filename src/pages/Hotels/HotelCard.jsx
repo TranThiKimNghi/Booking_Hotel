@@ -1,32 +1,22 @@
-// src/pages/Hotels/HotelCard.jsx 
+import React from "react";
 
-import React from 'react';
-import { Card, Button } from 'react-bootstrap';
-import { useNavigate } from 'react-router-dom';
 const HotelCard = ({ hotel }) => {
-    const navigate = useNavigate();
-
-    const handleViewDetails = () => {
-        navigate(`/itinerary/setup/${hotel.id}`); 
-    };
-
-    return (
-        <Card className="shadow-sm h-100">
-            {/* Sử dụng ảnh giả lập */}
-            <Card.Img variant="top" src={`/images/${hotel.imageUrl}`} style={{ height: '180px', objectFit: 'cover' }} />
-            <Card.Body className="d-flex flex-column">
-                <Card.Title>{hotel.name}</Card.Title>
-                <Card.Text>
-                    ⭐ {hotel.rating} | Giá: {new Intl.NumberFormat('vi-VN').format(hotel.price)} VND
-                </Card.Text>
-                <div className="mt-auto">
-                    <Button variant="primary" onClick={handleViewDetails}>
-                        Lên Lịch Trình
-                    </Button>
-                </div>
-            </Card.Body>
-        </Card>
-    );
+  return (
+    <div className="bg-white rounded-xl shadow-lg hover:shadow-2xl transition-transform transform hover:-translate-y-1 border border-blue-200 overflow-hidden">
+      <img
+        src={hotel.image}
+        alt={hotel.name}
+        className="h-48 w-full object-cover"
+      />
+      <div className="p-4">
+        <h3 className="text-lg md:text-xl font-bold text-blue-800 hover:text-blue-900 transition-colors">
+          {hotel.name}
+        </h3>
+        <p className="text-sm text-gray-600">{hotel.city}</p>
+        <p className="text-blue-600 font-semibold mt-2">{hotel.price} / đêm</p>
+      </div>
+    </div>
+  );
 };
 
 export default HotelCard;
